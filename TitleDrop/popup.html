@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      padding: 18px;
+      user-select: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.4px;
+    }
+
+    .logo em {
+      color: #0a66c2;
+      font-style: normal;
+    }
+
+    .tagline {
+      font-size: 10px;
+      color: #444;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    /* ── Toggle row ── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #1c1c1c;
+      margin-bottom: 16px;
+    }
+
+    .toggle-label {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      background: #2a2a2a;
+      border-radius: 21px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .switch-track::before {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      left: 3px;
+      top: 3px;
+      background: #666;
+      border-radius: 50%;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .switch input:checked + .switch-track { background: #0a4a8a; }
+    .switch input:checked + .switch-track::before {
+      transform: translateX(17px);
+      background: #0a66c2;
+    }
+
+    /* ── Tone section ── */
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .tone-buttons {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tone-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border: 1px solid #222;
+      background: #181818;
+      color: #666;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: inherit;
+      font-weight: 500;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      outline: none;
+    }
+
+    .tone-btn:hover:not(.active) {
+      border-color: #333;
+      color: #aaa;
+    }
+
+    .tone-btn.active {
+      background: #0a66c2;
+      border-color: #0a66c2;
+      color: #fff;
+    }
+
+    .tone-btn.active:hover {
+      background: #0858a8;
+    }
+
+    /* ── Counter ── */
+    .counter {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #111;
+      border: 1px solid #1c1c1c;
+      border-radius: 8px;
+    }
+
+    .counter-num {
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0a66c2;
+      line-height: 1;
+      min-width: 2ch;
+    }
+
+    .counter-label {
+      font-size: 12px;
+      color: #444;
+    }
+
+    /* ── Disabled state ── */
+    body.disabled .tone-buttons { opacity: 0.35; pointer-events: none; }
+    body.disabled .counter-num { color: #333; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="logo">Title<em>Drop</em></div>
+      <div class="tagline">No more synergy. Just titles.</div>
+    </div>
+  </div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Deflation active</span>
+    <label class="switch">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="switch-track"></span>
+    </label>
+  </div>
+
+  <div class="section-label">Tone</div>
+  <div class="tone-buttons">
+    <button class="tone-btn" data-tone="polite">Polite</button>
+    <button class="tone-btn active" data-tone="blunt">Blunt</button>
+    <button class="tone-btn" data-tone="savage">Savage</button>
+  </div>
+
+  <div class="counter">
+    <span class="counter-num" id="counterNum">0</span>
+    <span class="counter-label">titles deflated</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
